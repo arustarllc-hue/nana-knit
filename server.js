@@ -19,7 +19,8 @@ http.createServer(async (req, res) => {
     const url = new URL('http://x' + req.url), p = url.pathname;
     if (p === '/api/state') {
       if (owner(req)) { await nana.beat(); return send(res, 200, { ...await nana.greet(), owner: true }); }
-      if (!SHOW) return send(res, 401, { error: 'I only show my knitting to family' }); return send(res, 200, { ...await nana.state(), offers: [], owner: false });
+      if (!SHOW) return send(res, 401, { error: 'I only show my knitting to family' }); const seen = await nana.state();   // visitors get no links: the letters and issues stay private
+      return send(res, 200, { ...seen, rows: seen.rows.map(({ url, ...row }) => row), offers: [], owner: false });
     }
     if (p.startsWith('/api/') && req.method === 'POST') {
       const parts = []; let size = 0; for await (const c of req) { parts.push(c); if ((size += c.length) > 2e6) return send(res, 413, { error: 'Too long' }); } const raw = Buffer.concat(parts);
