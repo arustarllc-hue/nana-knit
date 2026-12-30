@@ -1,0 +1,50 @@
+@font-face { font-family: Kalam; src: url(/font/kalam-latin-400-normal.woff2); font-display: swap; }
+@font-face { font-family: Kalam; src: url(/font/kalam-latin-700-normal.woff2); font-weight: 700; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #1c0d07; overflow: hidden; }
+body { font: 17px/1.3 Kalam, cursive; color: #3a2016; }
+#room { position: fixed; inset: 0; overflow: hidden; }
+#wall { position: absolute; width: 1600px; height: 900px; left: 0; top: 0; transform-origin: 0 0; background: url(/plate.webp) 0 0/1600px 900px; }
+.party #wall { background-image: url(/plate-ugly.webp); }
+#wall::after { content: ''; position: absolute; inset: 0; pointer-events: none; display: none; mix-blend-mode: soft-light; background: radial-gradient(circle at 20% 30%, #ff2ad0, transparent 45%), radial-gradient(circle at 75% 20%, #fff02a, transparent 40%), radial-gradient(circle at 60% 90%, #2affd0, transparent 45%); animation: disco 5s linear infinite; }
+.party #wall::after { display: block; } @keyframes disco { to { filter: hue-rotate(360deg); } }
+#hang, #note, #side { z-index: 1; }
+#nana { position: absolute; left: 0; top: 180px; width: 752px; height: 720px; }
+#nana canvas { display: block; }
+#hang { position: absolute; left: 590px; top: 58px; width: 840px; height: 790px; transform-origin: 421px 22px; animation: sway 7s ease-in-out infinite alternate; }
+#hang canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#glow { pointer-events: none; mix-blend-mode: screen; }
+@keyframes sway { from { transform: rotate(-.35deg); } to { transform: rotate(.35deg); } }
+button { font: 700 18px/1.15 Kalam, cursive; color: #fff3dc; background: #a3262f; border: 0; border-radius: 7px; padding: 9px 13px 6px; cursor: pointer; box-shadow: 0 2px 0 #6a131a; }
+button:hover { background: #ba303a; } button:active { transform: translateY(2px); box-shadow: none; }
+button:focus-visible, li:focus-visible { outline: 3px solid #1f6f8b; outline-offset: 2px; }
+button:disabled { opacity: .55; cursor: wait; }
+#note { position: absolute; left: 408px; top: 474px; width: 278px; min-height: 130px; padding: 24px 18px 15px; background: #fbf0d3; transform: rotate(-1.6deg); box-shadow: 3px 7px 16px rgba(30,10,4,.5); }
+#note::before { content: ''; position: absolute; left: 50%; top: -9px; width: 19px; height: 19px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9b8a, #b8202c 60%, #6d0d16); box-shadow: 2px 4px 5px rgba(30,10,4,.45); }
+#speech { font-size: 22px; line-height: 1.22; text-wrap: balance; } #open { margin-top: 10px; width: 100%; }
+#side { position: absolute; left: 1346px; top: 0; width: 236px; height: 900px; display: flex; flex-direction: column; justify-content: center; gap: 18px; pointer-events: none; } #side > * { pointer-events: auto; }
+#label { flex: none; padding: 16px 14px 14px; background: #fffaf0; box-shadow: 3px 7px 16px rgba(30,10,4,.5); outline: 1.5px dashed #c9b592; outline-offset: -6px; }
+#label h1 { font-size: 25px; line-height: 1; text-align: center; } #made { text-align: center; font-size: 15px; margin: 3px 0 9px; }
+#rows { list-style: none; padding: 0; }
+#rows li { padding: 6px 4px 4px 13px; border-top: 1.5px dotted #cdb68f; position: relative; line-height: 1.15; cursor: default; font-size: 16.5px; }
+#rows li::before { content: ''; position: absolute; left: 1px; top: 8px; bottom: 7px; width: 6px; border-radius: 3px; background: var(--wool); }
+#rows li.on, #rows li:hover { background: #ffeebd; } #rows a { color: inherit; text-decoration: none; } #rows a:hover { text-decoration: underline; }
+#rows time { display: block; font-size: 14.5px; color: #6d4c38; } #rows .late time { color: #b3121f; font-weight: 700; } #rows .done span { text-decoration: line-through; }
+#ugly { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px dotted #cdb68f; padding-top: 7px; font-weight: 700; } #ugly b { font-size: 31px; line-height: 1; color: #a3262f; }
+#look, #radio { width: 100%; margin-top: 7px; } #radio { background: #0c7f78; box-shadow: 0 2px 0 #064b47; } #trouble { font-size: 14px; color: #8d1c25; } #trouble:not(:empty) { margin-top: 7px; }
+[hidden] { display: none !important; }
+#diary { min-height: 0; overflow: auto; padding: 13px 14px 9px; background: #e8f0dc; box-shadow: 3px 7px 16px rgba(30,10,4,.5); transform: rotate(1deg); }
+#diary h2 { font-size: 19px; line-height: 1.1; margin-bottom: 4px; } #news { list-style: none; padding: 0; font-size: 15px; line-height: 1.18; } #news li { padding: 3px 0; } #news .did { color: #4d5f45; }
+#tip { position: absolute; max-width: 300px; padding: 9px 14px 6px; background: #3a2016; color: #ffeccb; border-radius: 8px; font-size: 19px; line-height: 1.2; pointer-events: none; z-index: 3; transform: translate(-50%, -115%); }
+#letter { margin: auto; width: min(560px, 92vw); max-height: 88vh; overflow: auto; border: 0; padding: 30px 34px 26px; background: #fbf0d3; color: #3a2016; box-shadow: 0 20px 70px rgba(0,0,0,.6); }
+#letter::backdrop { background: rgba(28,10,4,.6); } #letter h2 { font-size: 26px; line-height: 1.15; } #quote { white-space: pre-wrap; font-size: 19px; line-height: 1.4; margin: 14px 0; } #draft { display: block; width: 100%; font: 18px/1.4 Kalam, cursive; color: inherit; background: #fffaf0; border: 1.5px dashed #c9b592; padding: 10px 12px; margin: 14px 0; resize: vertical; } #where { font-size: 16px; color: #6d4c38; }
+#letter div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; } #no, #later { background: #6d5a4a; box-shadow: 0 2px 0 #43362b; }
+/* a phone: the sweater on top, Nana under it, the label below them */
+html:has(.tall) { overflow: auto; height: auto; } body.tall { overflow: visible; height: auto; } .tall #room { position: relative; inset: auto; padding-top: calc(1800px * var(--k)); }
+.tall #wall { width: 860px; height: 1800px; background: url(/plate.webp) -580px 0/1600px 900px no-repeat, url(/plate.webp) 0 900px/1600px 900px no-repeat; }
+.party.tall #wall { background-image: url(/plate-ugly.webp), url(/plate-ugly.webp); }
+.tall #nana { top: 1080px; } .tall #hang { left: 10px; } .tall #tip { font-size: 36px; max-width: 560px; left: 430px !important; }
+.tall #note { left: 50%; top: calc(985px * var(--k)); width: 47%; min-height: 0; padding: 20px 14px 12px; } .tall #speech { font-size: 17px; } .tall #open { font-size: 16px; }
+.tall #side { position: static; width: auto; height: auto; padding: 14px; } .tall #diary { transform: none; } .tall #news { font-size: 17px; }
+.tall #label { font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { #hang, #wall::after { animation: none; } }

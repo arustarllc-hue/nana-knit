@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nana Knit</title>
+<meta name="description" content="Nana knits one sweater out of everything you are avoiding. The later it gets, the uglier it gets.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="room" aria-label="Nana's room">
+  <div id="wall">
+    <div id="nana"><canvas id="granny" width="752" height="720" role="img" aria-label="Nana, a knitted-wool grandmother puppet, knitting in her chair"></canvas></div>
+    <div id="hang"><canvas id="sweater" role="img" aria-label="The sweater. The label beside it lists every row."></canvas><canvas id="glow" aria-hidden="true"></canvas></div>
+    <section id="note" aria-live="polite"><p id="speech">Come in, come in.</p><button id="open" hidden>Read what I wrote for you</button></section>
+    <div id="side">
+    <aside id="label">
+      <h1>One sweater</h1>
+      <p id="made">100% things you are avoiding</p>
+      <ol id="rows"></ol>
+      <p id="ugly"><span>Ugliness</span><b id="score">0</b></p>
+      <button id="radio" hidden aria-pressed="false">Nana's radio</button>
+      <button id="look">Nana, look again</button>
+      <p id="trouble" role="status"></p>
+    </aside>
+    <aside id="diary" hidden><h2>While you were away</h2><ul id="news"></ul></aside>
+    </div>
+    <div id="tip" hidden></div>
+  </div>
+</main>
+<dialog id="letter" aria-labelledby="for">
+  <h2 id="for"></h2><p id="quote"></p><textarea id="draft" rows="8" aria-label="Nana's draft. You can change it."></textarea><p id="where"></p>
+  <div><button id="yes">Yes, save it</button><button id="no">No, thank you</button><button id="later">Close</button></div>
+</dialog>
+<script type="module" src="/page.js"></script>
+</body>
+</html>
